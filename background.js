@@ -127,14 +127,15 @@ function describe() {
   if (!best) return;
   const [column, row] = best;
   const date = new Date(J2000 + column.day * DAY).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-  readout.textContent = `${pointer ? "This trip" : "Best on screen"}: launch ${date}, fly ${Math.round(column.trips[row].days)} days, ${column.costs[row].toFixed(1)} km/s`;
+  readout.textContent = `${pointer ? "This trip" : "Cheapest trip on screen"}: launch ${date}, fly ${Math.round(column.trips[row].days)} days, ${column.costs[row].toFixed(1)} km/s`;
   if (pointer) {
     pen.strokeStyle = "#fff1dc";
     pen.strokeRect(columns.indexOf(column) * CELL_W - slide + 0.5, row * CELL_H + 0.5, CELL_W, CELL_H);
   }
 }
 
-const still = () => paused || matchMedia("(prefers-reduced-motion: reduce)").matches;
+let onScreen = true;       // no need to work while the map is scrolled out of view
+const still = () => paused || !onScreen || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function frame(now) {
   running = !still() && !document.hidden;
@@ -167,7 +168,8 @@ button.addEventListener("click", () => {
   if (paused) { finish(); draw(); } else start();
 });
 document.querySelector("header").addEventListener("pointermove", (event) => {
-  pointer = { x: event.clientX, y: event.clientY };
+  const box = canvas.getBoundingClientRect();
+  pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
   if (still()) draw();
 });
 document.querySelector("header").addEventListener("pointerleave", () => {
@@ -176,11 +178,10 @@ document.querySelector("header").addEventListener("pointerleave", () => {
 });
 document.addEventListener("visibilitychange", start);
 
-// Fade the map once you scroll into the text, so the words stay easy to read
-addEventListener("scroll", () => {
-  const down = Math.min(1, scrollY / (innerHeight * 0.7));
-  canvas.style.opacity = 1 - 0.8 * down;
-}, { passive: true });
+new IntersectionObserver(([map]) => {
+  onScreen = map.isIntersecting;
+  start();
+}).observe(canvas);
 
 let wait, lastWidth = innerWidth;
 addEventListener("resize", () => {

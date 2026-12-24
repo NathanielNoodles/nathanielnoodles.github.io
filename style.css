@@ -1,15 +1,15 @@
 /* Colors live here so they can be changed in one place.
-   They match the map: cold blue is an expensive trip, warm orange is a launch window. */
+   One accent only: the orange of a launch window on the map. */
 :root {
   color-scheme: dark;
   --page: #070b11;
-  --ink: #e9eef4;
-  --quiet: #9fb0c2;
-  --blue: #7fa9d6;
-  --warm: #ffb573;
-  --line: #22344a;
-  --mono: "Cascadia Mono", Consolas, Menlo, monospace;
+  --ink: #f2f5f8;
+  --quiet: #a3b1c0;
+  --accent: #ffb573;
+  --line: #1f2b3a;
 }
+
+/* Spacing uses steps of 0.5rem: 0.5, 1, 1.5, 2, 4, 6. Page layout has two columns, so everything starts at one of two left edges. */
 
 * { box-sizing: border-box; }
 
@@ -17,14 +17,16 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font: 1.0625rem/1.55 -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 }
 
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+p { text-wrap: pretty; }   /* no single word left alone on the last line */
 
-a { color: var(--warm); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 img { display: block; max-width: 100%; height: auto; }
 
@@ -34,83 +36,87 @@ img { display: block; max-width: 100%; height: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 
-/* The live map sits behind the whole page */
-.mars { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+/* First screen, with the live map behind it */
+.mars { position: absolute; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; }
 
-
-/* First screen */
-header { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; padding: 12vh 0 0; }
+header { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: 100vh; min-height: 100svh; padding-top: 14vh; }
 
 /* A shadow behind the words, so digits never fight with them */
-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 48rem 30rem at 22% 34%, rgb(7 11 17 / 0.94) 35%, transparent 100%); }
+header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 48rem 32rem at 22% 36%, rgb(7 11 17 / 0.96) 40%, transparent 100%); }
 
-h1 { font-size: clamp(3.25rem, 11vw, 8rem); line-height: 0.92; letter-spacing: -0.045em; font-weight: 700; }
+h1 { font-size: clamp(3.5rem, 10vw, 7.5rem); line-height: 0.95; letter-spacing: -0.045em; margin-left: -0.05em; }
 
-.intro { max-width: 31rem; margin-top: 1.75rem; font-size: 1.25rem; line-height: 1.5; }
+.intro { max-width: 30rem; margin-top: 1.5rem; font-size: 1.375rem; line-height: 1.4; }
 
-.links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.25rem; list-style: none; font-weight: 600; }
-.links a { display: inline-block; padding: 0.5rem 0; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 2rem; list-style: none; }
+.links a { display: inline-block; padding: 0.6rem 0; color: var(--ink); text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links .main-link { padding: 0.6rem 1.5rem; border-radius: 2rem; background: var(--ink); color: var(--page); font-weight: 600; }
+.links .main-link:hover { background: var(--accent); text-decoration: none; }
 
-.legend { padding-top: 0.9rem; padding-bottom: 0.9rem; border-top: 1px solid var(--line); background: rgb(7 11 17 / 0.88); font-size: 0.9375rem; }
-.legend .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
-.readout { min-height: 1.6em; color: var(--warm); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.legend { padding: 1rem 0; border-top: 1px solid var(--line); background: var(--page); font-size: 0.9375rem; }
+.legend .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; }
+.readout { color: var(--accent); font-variant-numeric: tabular-nums; }
 .legend details { flex-basis: 100%; color: var(--quiet); }
-.legend summary { width: fit-content; color: var(--ink); cursor: pointer; }
-.legend details p { max-width: 46rem; margin-top: 0.6rem; }
-.pause { padding: 0.3rem 0.8rem; border: 1px solid var(--quiet); background: none; color: var(--ink); font: inherit; cursor: pointer; }
-.pause:hover { border-color: var(--ink); }
+.legend summary { width: fit-content; padding: 0.4rem 0; cursor: pointer; }
+.legend summary:hover { color: var(--ink); }
+.legend details p { max-width: 44rem; margin-bottom: 0.5rem; }
+.pause { min-width: 5.5rem; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 2rem; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.pause:hover { border-color: var(--quiet); }
 
 
-/* Everything below: headings on the left, words on the right */
-main { background: rgb(7 11 17 / 0.86); padding: 1rem 0 6rem; }
-section { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem 3rem; padding: 4rem 0; border-bottom: 1px solid var(--line); }
-section:last-child { border-bottom: 0; }
-h2 { color: var(--blue); font: 400 1rem/1.6 var(--mono); }
-h3 { font-size: 1.25rem; line-height: 1.35; }
+/* Sections */
+section { padding: 6rem 0; border-bottom: 1px solid var(--line); }
+h2 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.03em; }
 
-.about { max-width: 38rem; font-size: 1.5rem; line-height: 1.45; letter-spacing: -0.01em; }
-.note { color: var(--quiet); }
+.about { max-width: 52rem; font-size: 2rem; line-height: 1.35; letter-spacing: -0.02em; }
+.tech, .note, .when { color: var(--quiet); }
+.note { font-size: 0.9375rem; }
 
+/* The two columns. The right one is exactly as wide as the glasses screen, so that picture stays sharp. */
+article, .list { display: grid; grid-template-columns: 1fr 36rem; gap: 2rem 4rem; }
+article { align-items: center; margin-top: 4rem; }
+article + article { margin-top: 6rem; }
+article h3 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; }
+article p + p { margin-top: 1rem; }
+article .note { margin-top: 1rem; }
 
-/* Projects */
-article { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem 3rem; align-items: center; margin-top: 3.5rem; }
-article h3 { font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.03em; }
-article p { margin-top: 0.8rem; }
-article .tech { margin-top: 0.4rem; color: var(--blue); font: 0.9375rem/1.5 var(--mono); }
-article strong { color: var(--warm); }
-
-#argus { grid-template-columns: 1.15fr 1fr; }
-#argus .text { order: 1; }
-#argus img { width: 100%; background: #000; border: 1px solid var(--line); }
+article img { width: 100%; border-radius: 0.75rem; background: #000; }
 
 table { width: 100%; border-collapse: collapse; }
-caption { padding-bottom: 0.75rem; text-align: left; }
-th { width: 7rem; padding: 0.3rem 0; text-align: left; font-weight: 400; color: var(--quiet); }
-td { display: flex; align-items: center; gap: 0.7rem; padding: 0.3rem 3rem 0.3rem 0; font-family: var(--mono); }
-.bar { flex-shrink: 0; height: 2.1rem; }
-/* The fee bars use the map's colors backwards: the later you cancel, the hotter it gets */
-tr:nth-child(1) .bar { background: #47719f; }
-tr:nth-child(2) .bar { background: #7fa9d6; }
-tr:nth-child(3) .bar { background: #f08b52; }
-tr:nth-child(4) .bar { background: #ffc48a; }
+caption { padding-bottom: 1rem; text-align: left; }
+th { width: 7.5rem; padding: 0.35rem 0; text-align: left; font-weight: 400; color: var(--quiet); }
+td { display: flex; align-items: center; gap: 0.75rem; padding: 0.35rem 3.5rem 0.35rem 0; font-variant-numeric: tabular-nums; }
+.bar { flex-shrink: 0; height: 1.75rem; border-radius: 0.25rem; background: var(--accent); }
+
+.entry { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; }
+.entry + .entry { margin-top: 2rem; }
+.entry h3 { font-size: 1.1875rem; line-height: 1.45; }
+.entry .when { line-height: 1.6; font-variant-numeric: tabular-nums; }
+.entry p:not(.when) { grid-column: 1 / -1; }
+.entry .tech + p { margin-top: 0.5rem; }
 
 
-/* Experience, clubs, education */
-.entry { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 2rem; max-width: 50rem; }
-.entry + .entry { margin-top: 1.75rem; }
-.entry p { max-width: 40rem; color: var(--quiet); }
-.entry .when { color: var(--blue); font: 0.9375rem/1.8 var(--mono); }
+footer { padding: 6rem 0; }
+.email { display: inline-block; margin: 1rem 0 2rem; font-size: 1.375rem; }
 
 
 /* Phones and small tablets: one column */
+@media (max-width: 66rem) {
+  article, .list { grid-template-columns: 1fr; }
+  article img { max-width: 36rem; }
+}
 @media (max-width: 52rem) {
   header { padding-top: 9vh; }
-  header::before { background: linear-gradient(rgb(7 11 17 / 0.9) 48%, transparent 62%); }
-  .intro { font-size: 1.125rem; }
-  section { grid-template-columns: 1fr; padding: 3rem 0; }
-  article, #argus { grid-template-columns: 1fr; }
-  #argus .text { order: 0; }
-  .about { font-size: 1.25rem; }
+  header::before { background: linear-gradient(rgb(7 11 17 / 0.92) 50%, transparent 64%); }
+  .intro { font-size: 1.25rem; }
+  .links { column-gap: 1.25rem; }
+  .links .main-link { padding: 0.6rem 1.25rem; }
+  section, footer { padding: 4rem 0; }
+  h2 { font-size: 2rem; }
+  .about { font-size: 1.5rem; }
+}
+/* Too narrow for a title and a date side by side */
+@media (max-width: 30rem) {
   .entry { grid-template-columns: 1fr; }
-  .entry .when { grid-row: 1; }
 }

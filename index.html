@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nathaniel Gaines, software engineering student</title>
-  <meta name="description" content="Software engineering student at Washington State University looking for a Summer 2027 internship in space systems and hardware-software work.">
+  <meta name="description" content="Software engineering student at Washington State University, looking for a Summer 2027 internship.">
+  <meta name="theme-color" content="#070b11">
+  <link rel="canonical" href="https://nathanielnoodles.github.io/">
+  <!-- The card people see when this link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nathaniel Gaines">
+  <meta property="og:description" content="Software engineering student at Washington State University, looking for a Summer 2027 internship.">
+  <meta property="og:url" content="https://nathanielnoodles.github.io/">
+  <meta property="og:image" content="https://nathanielnoodles.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="mars.js" defer></script>
@@ -16,22 +25,22 @@
 
   <header>
     <div class="wrap">
-      <h1>Nathaniel<br>Gaines</h1>
-      <p class="intro">Software engineering student at Washington State University, interested in space systems and work where hardware meets software.</p>
+      <h1>Nathaniel <br>Gaines</h1>
+      <p class="intro">Software engineering student at Washington State University, looking for a Summer&nbsp;2027&nbsp;internship.</p>
       <ul class="links">
+        <li><a class="main-link" href="resume.pdf">Resume</a></li>
         <li><a href="https://github.com/NathanielNoodles">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/nathaniel-gaines-750332367">LinkedIn</a></li>
         <li><a href="mailto:nathaniel@cavebear42.com">Email</a></li>
-        <li><a href="resume.pdf">Resume</a></li>
       </ul>
     </div>
     <div class="legend">
       <div class="wrap">
-        <p class="readout">The background is a map of trips to Mars.</p>
+        <p class="readout">Working out trips to Mars...</p>
         <button class="pause" type="button" hidden>Pause</button>
         <details>
-          <summary>What are all these numbers?</summary>
-          <p>Every digit is a trip to Mars. Left to right is the day you launch, bottom to top is how long you fly, and the digit is the extra speed you need in km/s. Dim ones need 10 or more, so you only see the last digit. The bright patches are launch windows, which come around about every 26 months. Move your cursor over one to read it.</p>
+          <summary>The background is a live map of trips to Mars. How to read it</summary>
+          <p>Every digit is a trip to Mars. Left to right is the day you launch, bottom to top is how long you fly, and the digit is the extra speed you need in km/s. Dim ones need 10 or more, so you only see the last digit. The bright patches are launch windows, which come around about every 26 months. Point at one to read it.</p>
           <p>Your browser is working these out live. For each trip it finds the one orbit that leaves Earth on that day and meets Mars on time, which is called Lambert’s problem. Columns on the right look like noise until the solver settles.</p>
         </details>
       </div>
@@ -40,105 +49,140 @@
 
   <main>
     <div class="wrap">
-      <section aria-labelledby="about">
-        <h2 id="about">About</h2>
-        <p class="about">I’m a junior, graduating in May 2028. Last summer I worked in C# and SQL Server at Fast Enterprises, and now I work at WSU’s Crimson Service Desk. I’m looking for a Summer 2027 internship.</p>
+      <section aria-label="About">
+        <p class="about">I like space systems and work where hardware meets software. Last summer I worked in C# and SQL Server at Fast Enterprises. Now I’m at WSU’s Crimson Service Desk, and I graduate in May 2028.</p>
       </section>
 
       <section aria-labelledby="projects">
         <h2 id="projects">Projects</h2>
-        <div>
-          <p class="note">OrbitBook is team coursework. I built Argus-G2 and this page with Claude, an AI coding tool.</p>
 
-          <article id="orbitbook">
-            <div class="text">
-              <h3>OrbitBook</h3>
-              <p class="tech">Java, Spring Boot, H2</p>
-              <p>A web app for booking satellite payload space on shared rocket launches. I led the team of three that made it for a WSU course.</p>
-              <p>I built the pricing, booking and cancellation rules, including the one in this chart. I also wrote <strong>85 unit tests and 41 browser tests</strong> for them.</p>
-            </div>
-            <div>
-              <table>
-                <caption>Cancellation fee, by days before launch</caption>
-                <thead class="visually-hidden">
-                  <tr><th scope="col">Days before launch</th><th scope="col">Fee</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">180 or more</th><td><span class="bar" style="width: 10%"></span>10%</td></tr>
-                  <tr><th scope="row">90 to 179</th><td><span class="bar" style="width: 30%"></span>30%</td></tr>
-                  <tr><th scope="row">30 to 89</th><td><span class="bar" style="width: 60%"></span>60%</td></tr>
-                  <tr><th scope="row">Under 30</th><td><span class="bar" style="width: 90%"></span>90%</td></tr>
-                </tbody>
-              </table>
-              <p class="note">The fee is a share of what you’ve paid. You always lose at least the 20% deposit, unless the launch slips by more than two weeks.</p>
-            </div>
-          </article>
+        <article>
+          <div>
+            <h3>OrbitBook</h3>
+            <p class="tech">Java, Spring Boot, H2</p>
+            <p>A web app for booking satellite payload space on shared rocket launches. I led the team of three that made it for a WSU course.</p>
+            <p>I built the pricing, booking and cancellation rules, and wrote 85 unit tests and 41 browser tests for them.</p>
+          </div>
+          <div>
+            <table>
+              <caption>Share of your payment lost if you cancel, by days before launch</caption>
+              <thead class="visually-hidden">
+                <tr><th scope="col">Days before launch</th><th scope="col">Fee</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">180 or more</th><td><span class="bar" style="width: 10%"></span>10%</td></tr>
+                <tr><th scope="row">90 to 179</th><td><span class="bar" style="width: 30%"></span>30%</td></tr>
+                <tr><th scope="row">30 to 89</th><td><span class="bar" style="width: 60%"></span>60%</td></tr>
+                <tr><th scope="row">Under 30</th><td><span class="bar" style="width: 90%"></span>90%</td></tr>
+              </tbody>
+            </table>
+            <p class="note">The 20% deposit is always kept, unless the launch slips by more than two weeks.</p>
+          </div>
+        </article>
 
-          <article id="argus">
-            <div class="text">
-              <h3>Argus-G2</h3>
-              <p class="tech">TypeScript, Even Hub SDK, Python</p>
-              <p>My app for Even Realities G2 smart glasses. It puts my deadlines and calendar on the lens. I can also press once, talk, and have my PC type what I said. I named it after an earlier AI project that didn’t work out.</p>
-              <p>I made the glasses app and the PC server behind it. This is the glasses simulator with example data, and <strong>all 45 unit tests pass</strong>.</p>
-            </div>
+        <article>
+          <div>
+            <h3>Argus-G2</h3>
+            <p class="tech">TypeScript, Python, Even Hub SDK</p>
+            <p>An app for my Even Realities G2 smart glasses. It puts my deadlines and calendar on the lens. I can also press once, talk, and have my PC type what I said.</p>
+            <p>I built the glasses app and the PC server behind it with Claude Code. All 45 unit tests pass.</p>
+          </div>
+          <div>
             <img src="images/argus-calendar.png" width="576" height="288" alt="Glasses screen with tabs for To-do, Calendar, Alerts and Study. The calendar lists a class today at 10:10 and example appointments.">
-          </article>
+            <p class="note">The glasses simulator, showing example data.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="list" aria-labelledby="coursework">
+        <h2 id="coursework">More coursework</h2>
+        <div>
+          <div class="entry">
+            <h3>ThreadOS</h3>
+            <p class="when">Jan to May 2026</p>
+            <p class="tech">Java, C++, Linux</p>
+            <p>Operating system projects: thread schedulers, a TCP client and server, and a disk cache that cut average write time from 25 ms to 8 ms on a mixed workload.</p>
+          </div>
+          <div class="entry">
+            <h3>Akita</h3>
+            <p class="when">Oct to Dec 2026</p>
+            <p class="tech">Software requirements</p>
+            <p>A team project for an indoor navigation app for blind users. I wrote 13 functional and 11 non-functional requirements.</p>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="experience">
+      <section class="list" aria-labelledby="experience">
         <h2 id="experience">Experience</h2>
         <div>
           <div class="entry">
-            <h3>IT Technical Assistant, WSU Crimson Service Desk</h3>
+            <h3>IT Technical Assistant</h3>
             <p class="when">Nov 2026 to now</p>
+            <p class="tech">WSU Crimson Service Desk</p>
             <p>Reset passwords, fix laptops, handle support tickets and help people over the phone.</p>
           </div>
           <div class="entry">
-            <h3>Software Implementation Intern, Fast Enterprises</h3>
+            <h3>Software Implementation Intern</h3>
             <p class="when">May to Aug 2026</p>
-            <p>Salem, Oregon. Built mail template reports in C# and SQL Server, added fields to a customer screen, and checked changes with SQL queries and testing.</p>
+            <p class="tech">Fast Enterprises, Salem, Oregon</p>
+            <p>Built mail template reports in C# and SQL Server, added fields to a customer screen, and checked changes with SQL queries and testing.</p>
+          </div>
+          <div class="entry">
+            <h3>Head Lifeguard</h3>
+            <p class="when">Summer 2024</p>
+            <p class="tech">Camp Easton, Boy Scouts of America</p>
+            <p>Supervised a team of lifeguards and a waterfront used by more than 200 people a day.</p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="education">
+      <section class="list" aria-labelledby="education">
         <h2 id="education">Education</h2>
         <div>
           <div class="entry">
             <h3>Washington State University</h3>
             <p class="when">Expected May 2028</p>
-            <p>BS in Software Engineering, GPA 3.81</p>
+            <p class="tech">BS in Software Engineering, GPA 3.81</p>
           </div>
           <div class="entry">
             <h3>Cascadia College</h3>
             <p class="when">Sep 2023 to Jun 2025</p>
-            <p>College classes during high school through Running Start, GPA 3.76. At the same time I captained varsity water polo and wrestled varsity at Woodinville High School.</p>
+            <p class="tech">Running Start, GPA 3.76</p>
+            <p>College classes during high school, while I captained varsity water polo and wrestled varsity at Woodinville High School.</p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="leadership">
-        <h2 id="leadership">Clubs and leadership</h2>
+      <section class="list" aria-labelledby="leadership">
+        <h2 id="leadership">Leadership</h2>
         <div>
           <div class="entry">
-            <h3>Vice President, Delta Tau Delta</h3>
+            <h3>Vice President</h3>
             <p class="when">Aug 2025 to now</p>
+            <p class="tech">Delta Tau Delta</p>
             <p>Before this I was Programming Chair, and president of my new member class.</p>
-          </div>
-          <div class="entry">
-            <h3>Cougs in Space, Palouse Aerospace</h3>
-            <p class="when">Member</p>
           </div>
           <div class="entry">
             <h3>Eagle Scout</h3>
             <p class="when">May 2025</p>
-            <p>Planned and led a community service project.</p>
+            <p>Planned, fundraised for and led a community service project.</p>
+          </div>
+          <div class="entry">
+            <h3>Cougs in Space and Palouse Aerospace</h3>
+            <p class="tech">Member, WSU</p>
           </div>
         </div>
       </section>
     </div>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <h2>Say hello</h2>
+      <p><a class="email" href="mailto:nathaniel@cavebear42.com">nathaniel@cavebear42.com</a></p>
+      <p class="note">I built this page with Claude. <a href="https://github.com/NathanielNoodles/nathanielnoodles.github.io">See the code</a>, including the Mars math.</p>
+    </div>
+  </footer>
 
 </body>
 </html>
