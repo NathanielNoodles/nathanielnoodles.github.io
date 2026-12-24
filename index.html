@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nathaniel Gaines, software engineering student</title>
+  <meta name="description" content="Software engineering student at Washington State University looking for a Summer 2027 internship in space systems and hardware-software work.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="mars.js" defer></script>
+  <script src="background.js" defer></script>
+</head>
+<body>
+
+  <canvas class="mars" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="wrap">
+      <h1>Nathaniel<br>Gaines</h1>
+      <p class="intro">Software engineering student at Washington State University, interested in space systems and work where hardware meets software.</p>
+      <ul class="links">
+        <li><a href="https://github.com/NathanielNoodles">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/nathaniel-gaines-750332367">LinkedIn</a></li>
+        <li><a href="mailto:nathaniel@cavebear42.com">Email</a></li>
+        <li><a href="resume.pdf">Resume</a></li>
+      </ul>
+    </div>
+    <div class="legend">
+      <div class="wrap">
+        <p class="readout">The background is a map of trips to Mars.</p>
+        <button class="pause" type="button" hidden>Pause</button>
+        <details>
+          <summary>What are all these numbers?</summary>
+          <p>Every digit is a trip to Mars. Left to right is the day you launch, bottom to top is how long you fly, and the digit is the extra speed you need in km/s. Dim ones need 10 or more, so you only see the last digit. The bright patches are launch windows, which come around about every 26 months. Move your cursor over one to read it.</p>
+          <p>Your browser is working these out live. For each trip it finds the one orbit that leaves Earth on that day and meets Mars on time, which is called Lambert’s problem. Columns on the right look like noise until the solver settles.</p>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p class="about">I’m a junior, graduating in May 2028. Last summer I worked in C# and SQL Server at Fast Enterprises, and now I work at WSU’s Crimson Service Desk. I’m looking for a Summer 2027 internship.</p>
+      </section>
+
+      <section aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <div>
+          <p class="note">OrbitBook is team coursework. I built Argus-G2 and this page with Claude, an AI coding tool.</p>
+
+          <article id="orbitbook">
+            <div class="text">
+              <h3>OrbitBook</h3>
+              <p class="tech">Java, Spring Boot, H2</p>
+              <p>A web app for booking satellite payload space on shared rocket launches. I led the team of three that made it for a WSU course.</p>
+              <p>I built the pricing, booking and cancellation rules, including the one in this chart. I also wrote <strong>85 unit tests and 41 browser tests</strong> for them.</p>
+            </div>
+            <div>
+              <table>
+                <caption>Cancellation fee, by days before launch</caption>
+                <thead class="visually-hidden">
+                  <tr><th scope="col">Days before launch</th><th scope="col">Fee</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">180 or more</th><td><span class="bar" style="width: 10%"></span>10%</td></tr>
+                  <tr><th scope="row">90 to 179</th><td><span class="bar" style="width: 30%"></span>30%</td></tr>
+                  <tr><th scope="row">30 to 89</th><td><span class="bar" style="width: 60%"></span>60%</td></tr>
+                  <tr><th scope="row">Under 30</th><td><span class="bar" style="width: 90%"></span>90%</td></tr>
+                </tbody>
+              </table>
+              <p class="note">The fee is a share of what you’ve paid. You always lose at least the 20% deposit, unless the launch slips by more than two weeks.</p>
+            </div>
+          </article>
+
+          <article id="argus">
+            <div class="text">
+              <h3>Argus-G2</h3>
+              <p class="tech">TypeScript, Even Hub SDK, Python</p>
+              <p>My app for Even Realities G2 smart glasses. It puts my deadlines and calendar on the lens. I can also press once, talk, and have my PC type what I said. I named it after an earlier AI project that didn’t work out.</p>
+              <p>I made the glasses app and the PC server behind it. This is the glasses simulator with example data, and <strong>all 45 unit tests pass</strong>.</p>
+            </div>
+            <img src="images/argus-calendar.png" width="576" height="288" alt="Glasses screen with tabs for To-do, Calendar, Alerts and Study. The calendar lists a class today at 10:10 and example appointments.">
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div>
+          <div class="entry">
+            <h3>IT Technical Assistant, WSU Crimson Service Desk</h3>
+            <p class="when">Nov 2026 to now</p>
+            <p>Reset passwords, fix laptops, handle support tickets and help people over the phone.</p>
+          </div>
+          <div class="entry">
+            <h3>Software Implementation Intern, Fast Enterprises</h3>
+            <p class="when">May to Aug 2026</p>
+            <p>Salem, Oregon. Built mail template reports in C# and SQL Server, added fields to a customer screen, and checked changes with SQL queries and testing.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <div>
+          <div class="entry">
+            <h3>Washington State University</h3>
+            <p class="when">Expected May 2028</p>
+            <p>BS in Software Engineering, GPA 3.81</p>
+          </div>
+          <div class="entry">
+            <h3>Cascadia College</h3>
+            <p class="when">Sep 2023 to Jun 2025</p>
+            <p>College classes during high school through Running Start, GPA 3.76. At the same time I captained varsity water polo and wrestled varsity at Woodinville High School.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="leadership">
+        <h2 id="leadership">Clubs and leadership</h2>
+        <div>
+          <div class="entry">
+            <h3>Programming Chair and Admin Board Lead, Delta Tau Delta</h3>
+            <p class="when">Aug 2025 to now</p>
+            <p>Plan the chapter’s programming and coordinate its administrative board.</p>
+          </div>
+          <div class="entry">
+            <h3>Cougs in Space, Palouse Aerospace</h3>
+            <p class="when">Member</p>
+          </div>
+          <div class="entry">
+            <h3>Eagle Scout</h3>
+            <p class="when">May 2025</p>
+            <p>Planned and led a community service project.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

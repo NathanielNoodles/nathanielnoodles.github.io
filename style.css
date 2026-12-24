@@ -1,0 +1,116 @@
+/* Colors live here so they can be changed in one place.
+   They match the map: cold blue is an expensive trip, warm orange is a launch window. */
+:root {
+  color-scheme: dark;
+  --page: #070b11;
+  --ink: #e9eef4;
+  --quiet: #9fb0c2;
+  --blue: #7fa9d6;
+  --warm: #ffb573;
+  --line: #22344a;
+  --mono: "Cascadia Mono", Consolas, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+a { color: var(--warm); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+
+/* The live map sits behind the whole page */
+.mars { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+
+
+/* First screen */
+header { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; padding: 12vh 0 0; }
+
+/* A shadow behind the words, so digits never fight with them */
+header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 48rem 30rem at 22% 34%, rgb(7 11 17 / 0.94) 35%, transparent 100%); }
+
+h1 { font-size: clamp(3.25rem, 11vw, 8rem); line-height: 0.92; letter-spacing: -0.045em; font-weight: 700; }
+
+.intro { max-width: 31rem; margin-top: 1.75rem; font-size: 1.25rem; line-height: 1.5; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.25rem; list-style: none; font-weight: 600; }
+.links a { display: inline-block; padding: 0.5rem 0; }
+
+.legend { padding-top: 0.9rem; padding-bottom: 0.9rem; border-top: 1px solid var(--line); background: rgb(7 11 17 / 0.88); font-size: 0.9375rem; }
+.legend .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
+.readout { min-height: 1.6em; color: var(--warm); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.legend details { flex-basis: 100%; color: var(--quiet); }
+.legend summary { width: fit-content; color: var(--ink); cursor: pointer; }
+.legend details p { max-width: 46rem; margin-top: 0.6rem; }
+.pause { padding: 0.3rem 0.8rem; border: 1px solid var(--quiet); background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.pause:hover { border-color: var(--ink); }
+
+
+/* Everything below: headings on the left, words on the right */
+main { background: rgb(7 11 17 / 0.86); padding: 1rem 0 6rem; }
+section { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem 3rem; padding: 4rem 0; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+h2 { color: var(--blue); font: 400 1rem/1.6 var(--mono); }
+h3 { font-size: 1.25rem; line-height: 1.35; }
+
+.about { max-width: 38rem; font-size: 1.5rem; line-height: 1.45; letter-spacing: -0.01em; }
+.note { color: var(--quiet); }
+
+
+/* Projects */
+article { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem 3rem; align-items: center; margin-top: 3.5rem; }
+article h3 { font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.03em; }
+article p { margin-top: 0.8rem; }
+article .tech { margin-top: 0.4rem; color: var(--blue); font: 0.9375rem/1.5 var(--mono); }
+article strong { color: var(--warm); }
+
+#argus { grid-template-columns: 1.15fr 1fr; }
+#argus .text { order: 1; }
+#argus img { width: 100%; background: #000; border: 1px solid var(--line); }
+
+table { width: 100%; border-collapse: collapse; }
+caption { padding-bottom: 0.75rem; text-align: left; }
+th { width: 7rem; padding: 0.3rem 0; text-align: left; font-weight: 400; color: var(--quiet); }
+td { display: flex; align-items: center; gap: 0.7rem; padding: 0.3rem 3rem 0.3rem 0; font-family: var(--mono); }
+.bar { flex-shrink: 0; height: 2.1rem; }
+/* The fee bars use the map's colors backwards: the later you cancel, the hotter it gets */
+tr:nth-child(1) .bar { background: #47719f; }
+tr:nth-child(2) .bar { background: #7fa9d6; }
+tr:nth-child(3) .bar { background: #f08b52; }
+tr:nth-child(4) .bar { background: #ffc48a; }
+
+
+/* Experience, clubs, education */
+.entry { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 2rem; max-width: 50rem; }
+.entry + .entry { margin-top: 1.75rem; }
+.entry p { max-width: 40rem; color: var(--quiet); }
+.entry .when { color: var(--blue); font: 0.9375rem/1.8 var(--mono); }
+
+
+/* Phones and small tablets: one column */
+@media (max-width: 52rem) {
+  header { padding-top: 9vh; }
+  header::before { background: linear-gradient(rgb(7 11 17 / 0.9) 48%, transparent 62%); }
+  .intro { font-size: 1.125rem; }
+  section { grid-template-columns: 1fr; padding: 3rem 0; }
+  article, #argus { grid-template-columns: 1fr; }
+  #argus .text { order: 0; }
+  .about { font-size: 1.25rem; }
+  .entry { grid-template-columns: 1fr; }
+  .entry .when { grid-row: 1; }
+}
